@@ -110,21 +110,27 @@ class AttendanceProvider extends ChangeNotifier {
     return success;
   }
 
-  /// Builds a JSON payload containing only Absent students, prints it neatly
-  /// to the Debug Console, and returns the count of absent students included.
-  int syncAbsentStudentsToConsole() {
+  /// Builds the JSON payload containing only Absent students (excluding Present).
+  Map<String, dynamic> buildSyncPayload() {
     final List<StudentModel> absentees = absentStudents;
-    final Map<String, dynamic> payload = {
+    return {
       'attendanceDate': DateTime.now().toIso8601String(),
       'absentCount': absentees.length,
       'absentStudents': absentees.map((s) => s.toSyncJson()).toList(),
     };
+  }
+
+  /// Builds a JSON payload containing only Absent students, prints it neatly
+  /// to the Debug Console, and returns the count of absent students included.
+  int syncAbsentStudentsToConsole() {
+    final Map<String, dynamic> payload = buildSyncPayload();
+    final int count = payload['absentCount'] as int;
 
     const JsonEncoder encoder = JsonEncoder.withIndent('  ');
     debugPrint('=== HiSkool Attendance Sync Payload ===');
     debugPrint(encoder.convert(payload));
     debugPrint('=======================================');
 
-    return absentees.length;
+    return count;
   }
 }

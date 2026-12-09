@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -181,6 +182,11 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                     child: Selector<AttendanceProvider, List<StudentModel>>(
                       selector: (_, AttendanceProvider p) =>
                           p.filteredStudents,
+                      shouldRebuild: (
+                        List<StudentModel> prev,
+                        List<StudentModel> next,
+                      ) =>
+                          !listEquals(prev, next),
                       builder: (
                         BuildContext context,
                         List<StudentModel> students,
@@ -240,13 +246,13 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
 
                             return GridView.builder(
                               itemCount: students.length,
-                              gridDelegate:
-                                  SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: crossAxisCount,
-                                crossAxisSpacing: 12,
-                                mainAxisSpacing: 12,
-                                mainAxisExtent: 144,
-                              ),
+                                gridDelegate:
+                                    SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: crossAxisCount,
+                                  crossAxisSpacing: 12,
+                                  mainAxisSpacing: 12,
+                                  mainAxisExtent: 168,
+                                ),
                               itemBuilder: (BuildContext context, int index) {
                                 final StudentModel student = students[index];
                                 return StudentCard(

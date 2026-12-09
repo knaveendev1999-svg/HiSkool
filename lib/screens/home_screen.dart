@@ -189,7 +189,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               constraints.maxWidth >= 960 ? 3 : 2,
                           crossAxisSpacing: 14,
                           mainAxisSpacing: 14,
-                          mainAxisExtent: 190,
+                          mainAxisExtent: 210,
                         ),
                         itemBuilder: (_, int index) => actionCards[index],
                       );

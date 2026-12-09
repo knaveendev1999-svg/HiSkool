@@ -13,9 +13,9 @@ class StudentModel {
   final String? guardianPhone;
 
   /// Current attendance status (defaults to `true` = Present).
-  bool isPresent;
+  final bool isPresent;
 
-  StudentModel({
+  const StudentModel({
     required this.id,
     required this.rollNo,
     required this.name,
@@ -72,6 +72,21 @@ class StudentModel {
       isPresent: json['isPresent'] as bool? ?? true,
     );
   }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is StudentModel &&
+        other.id == id &&
+        other.rollNo == rollNo &&
+        other.name == name &&
+        other.guardianPhone == guardianPhone &&
+        other.isPresent == isPresent;
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, rollNo, name, guardianPhone, isPresent);
 
   /// Default dummy dataset with at least 5 students and at least 2 null phones.
   static List<StudentModel> dummyStudents() {
